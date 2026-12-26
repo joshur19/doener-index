@@ -8,25 +8,12 @@ const config: Config = {
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./lib/**/*.{js,ts,jsx,tsx,mdx}",
     "*.{js,ts,jsx,tsx,mdx}"
   ],
   theme: {
   	extend: {
-  		fontFamily: {
-  			sans: ['var(--font-body)', 'system-ui', 'sans-serif'],
-  			display: ['var(--font-display)', 'var(--font-body)', 'sans-serif']
-  		},
   		colors: {
-  			kohl: {
-  				DEFAULT: '#23101f',
-  				light: '#3a1f35',
-  				line: '#5e3b57'
-  			},
-  			joghurt: {
-  				DEFAULT: '#fff4e6',
-  				muted: '#d3b9c6'
-  			},
-  			glut: '#f5a32b',
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {

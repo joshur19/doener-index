@@ -1,26 +1,17 @@
 import type { DonerPriceData } from "@/lib/data"
 
 const euro = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" })
-const signedEuro = new Intl.NumberFormat("de-DE", {
-  style: "currency",
-  currency: "EUR",
-  signDisplay: "exceptZero",
-})
 
 export const formatPrice = (price: number) => euro.format(price)
-export const formatDifference = (difference: number) => signedEuro.format(difference)
-
-/** One hue, dark to light: the brighter, the more expensive. */
-export const priceSteps = [
-  { below: 7, color: "#7d3f1c", label: "unter 7 €" },
-  { below: 7.5, color: "#ab5a1c", label: "ab 7 €" },
-  { below: 8, color: "#d97a1a", label: "ab 7,50 €" },
-  { below: 8.5, color: "#f5a32b", label: "ab 8 €" },
-  { below: Infinity, color: "#ffd36b", label: "ab 8,50 €" },
-]
-
-export const priceColor = (price: number) =>
-  priceSteps.find((step) => price < step.below)!.color
 
 export const averagePrice = (cities: DonerPriceData[]) =>
   cities.reduce((sum, city) => sum + city.price, 0) / cities.length
+
+/** Single source for the price bands used by the map, the legend and the table. */
+export const priceLevels = [
+  { below: 7, label: "< 7 €", dot: "#10B981", chip: "bg-green-100", text: "text-green-700" },
+  { below: 8, label: "7–8 €", dot: "#F59E0B", chip: "bg-amber-100", text: "text-amber-700" },
+  { below: Infinity, label: "≥ 8 €", dot: "#EF4444", chip: "bg-red-100", text: "text-red-700" },
+]
+
+export const priceLevel = (price: number) => priceLevels.find((level) => price < level.below)!

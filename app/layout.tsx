@@ -1,13 +1,12 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Bagel_Fat_One, Figtree } from "next/font/google"
+import { Inter } from "next/font/google"
 import "./globals.css"
 
-const display = Bagel_Fat_One({ weight: "400", subsets: ["latin"], variable: "--font-display" })
-const body = Figtree({ subsets: ["latin"], variable: "--font-body" })
+const inter = Inter({ subsets: ["latin"] })
 
-const title = "Der Dönerpreis-Index"
-const description = "Was kostet ein Döner in Deutschland? 16 Städte auf einer interaktiven Karte."
+const title = "Der Dönerpreis-Index 📈"
+const description = "Erkunde Deutschlands Dönerpreise in einer interaktiven Karte!"
 
 export const metadata: Metadata = {
   title,
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#23101f",
+  themeColor: "#f3f4f6",
 }
 
 export default function RootLayout({
@@ -25,8 +24,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="de" className={`${display.variable} ${body.variable}`}>
-      <body>{children}</body>
+    <html lang="de">
+      <body className={inter.className}>{children}</body>
     </html>
   )
 }
